@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Publisher Requirements Review - NWT Scripture Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            height: 100vh;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .sidebar {
+            width: 350px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .sidebar h2 {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            font-weight: normal;
+        }
+
+        .requirement-list {
+            list-style: none;
+        }
+
+        .requirement-item {
+            background: rgba(255,255,255,0.15);
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .requirement-item:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateX(5px);
+        }
+
+        .requirement-item.active {
+            background: white;
+            color: #667eea;
+            border-color: #667eea;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .requirement-number {
+            font-weight: bold;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .requirement-item.active .requirement-number {
+            color: #764ba2;
+        }
+
+        .requirement-title {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .content-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content-header h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .content-header .requirement-full {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .section h3 {
+            color: #667eea;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h3::before {
+            content: "📖";
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .scripture-block {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .scripture-reference {
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .scripture-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #333;
+            font-style: italic;
+            padding: 15px;
+            background: #fafafa;
+            border-left: 3px solid #764ba2;
+            margin: 10px 0;
+        }
+
+        .scripture-source {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 8px;
+        }
+
+        .scripture-source a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .scripture-source a:hover {
+            text-decoration: underline;
+        }
+
+        .lessons-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .lessons-list li {
+            padding: 12px 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #764ba2;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .lessons-list li::before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .call-to-action {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .call-to-action h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .call-to-action p {
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        .ready-section {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+
+        .ready-section h3 {
+            color: #2e7d32;
+        }
+
+        .ready-section h3::before {
+            content: "✓";
+        }
+
+        .ready-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .ready-list li {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #4caf50;
+        }
+
+        .ready-list li::before {
+            content: "• ";
+            color: #4caf50;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .research-section {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+
+        .research-section h3 {
+            color: #e65100;
+        }
+
+        .research-section h3::before {
+            content: "🔍";
+        }
+
+        .article-card {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .article-title {
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 5px;
+        }
+
+        .article-date {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .article-points {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .placeholder h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                max-height: 40vh;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+
+        .highlight {
+            background-color: #fff9c4;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>New Publisher Requirements</h1>
+        <h2>Review with NWT Scriptures</h2>
+        <ul class="requirement-list" id="requirementList">
+            <li class="requirement-item active" data-requirement="1">
+                <div class="requirement-number">Requirement 1</div>
+                <div class="requirement-title">Believes that the Bible is the inspired Word of God</div>
+            </li>
+            <li class="requirement-item" data-requirement="2">
+                <div class="requirement-number">Requirement 2</div>
+                <div class="requirement-title">Knows and believes the basic teachings of the Scriptures</div>
+            </li>
+            <li class="requirement-item" data-requirement="3">
+                <div class="requirement-number">Requirement 3</div>
+                <div class="requirement-title">Associates with Jehovah's people at congregation meetings</div>
+            </li>
+            <li class="requirement-item" data-requirement="4">
+                <div class="requirement-number">Requirement 4</div>
+                <div class="requirement-title">Knows and lives according to Bible teachings on sexual morality</div>
+            </li>
+            <li class="requirement-item" data-requirement="5">
+                <div class="requirement-number">Requirement 5</div>
+                <div class="requirement-title">Free from drunkenness and substance abuse</div>
+            </li>
+            <li class="requirement-item" data-requirement="6">
+                <div class="requirement-number">Requirement 6</div>
+                <div class="requirement-title">Avoids unwholesome association</div>
+            </li>
+            <li class="requirement-item" data-requirement="7">
+                <div class="requirement-number">Requirement 7</div>
+                <div class="requirement-title">Broken off membership from false religious organizations</div>
+            </li>
+            <li class="requirement-item" data-requirement="8">
+                <div class="requirement-number">Requirement 8</div>
+                <div class="requirement-title">Free from political involvement</div>
+            </li>
+            <li class="requirement-item" data-requirement="9">
+                <div class="requirement-number">Requirement 9</div>
+                <div class="requirement-title">Lives in harmony with Isaiah 2:4 regarding nations</div>
+            </li>
+            <li class="requirement-item" data-requirement="10">
+                <div class="requirement-number">Requirement 10</div>
+                <div class="requirement-title">Really wants to be one of Jehovah's Witnesses</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <!-- Content will be dynamically loaded here -->
+    </div>
+
+    <script>
+        const requirements = {
+            1: {
+                title: "Believes that the Bible is the inspired Word of God",
+                full: "He believes that the Bible is the inspired Word of God.",
+                scriptures: [
+                    {
+                        reference: "2 Timothy 3:16",
+                        text: "All Scripture is inspired of God and beneficial for teaching, for reproving, for setting things straight, for disciplining in righteousness,",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/55/3"
+                    }
+                ],
+                lessons: [
+                    "The Bible is not merely human wisdom but is 'God-breathed' (the Greek word theopneustos means God-breathed)",
+                    "Scripture is inspired by God's holy spirit operating on faithful men who recorded His messages",
+                    "All Scripture serves practical purposes: teaching, reproving, setting things straight, and disciplining in righteousness",
+                    "Recognizing the Bible as inspired means accepting its authority and applying its guidance in our lives"
+                ],
+                callToAction: "If you truly believe the Bible is God's inspired Word, show it by: (1) Reading it daily with the desire to understand God's thinking, (2) Applying its principles in your daily decisions, (3) Sharing its truths with others, and (4) Defending its teachings when they are challenged.",
+                readyToPreachPoints: [
+                    "Regularly study the Bible, pray, and attend congregation meetings"
+                ],
+                researchArticles: [
+                    {
+                        title: "\"All Scripture Is Inspired of God and Beneficial\"",
+                        date: "The Watchtower—1991",
+                        url: "https://wol.jw.org/en/wol/d/r1/lp-e/1101990061",
+                        points: "Explains how God 'breathed' on faithful men through his holy spirit to record Scripture; Shows how the inspired Scriptures are beneficial for teaching right doctrine and conduct; Emphasizes that by submitting to God's Word we can become 'God's fellow workers'"
+                    }
+                ]
+            },
+            2: {
+                title: "Knows and believes the basic teachings of the Scriptures",
+                full: "He knows and believes the basic teachings of the Scriptures so that when asked questions, he will answer in harmony with the Bible and not according to false religious teachings or his own ideas.",
+                scriptures: [
+                    {
+                        reference: "Matthew 7:21-23",
+                        text: "Not everyone saying to me, 'Lord, Lord,' will enter into the Kingdom of the heavens, but only the one doing the will of my Father who is in the heavens will. Many will say to me in that day: 'Lord, Lord, did we not prophesy in your name, and expel demons in your name, and perform many powerful works in your name?' And then I will declare to them: 'I never knew you! Get away from me, you workers of lawlessness!'",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/40/7"
+                    },
+                    {
+                        reference: "2 Timothy 2:15",
+                        text: "Do your utmost to present yourself approved to God, a workman with nothing to be ashamed of, handling the word of the truth aright.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/55/2"
+                    }
+                ],
+                lessons: [
+                    "It's not enough to claim to know God—we must truly know and apply His teachings",
+                    "Knowing the truth means being able to answer questions in harmony with Scripture, not based on false teachings or personal opinions",
+                    "Handling 'the word of the truth aright' requires diligent study and effort to understand God's Word correctly",
+                    "Doing God's will, not just saying 'Lord, Lord,' is what qualifies us for the Kingdom"
+                ],
+                callToAction: "Study the Bible systematically using approved Bible study aids. Practice explaining basic Bible teachings to others. When faced with questions, search the Scriptures for the answer rather than relying on your own reasoning. Make it your goal to 'handle the word of the truth aright' by continually improving your understanding.",
+                readyToPreachPoints: [
+                    "Appreciate and believe what you are learning and want to tell others about it",
+                    "Regularly study the Bible, pray, and attend congregation meetings"
+                ],
+                researchArticles: []
+            },
+            3: {
+                title: "Associates with Jehovah's people at congregation meetings",
+                full: "He is heeding the Bible's command to associate with Jehovah's people at congregation meetings if he is able to do so.",
+                scriptures: [
+                    {
+                        reference: "Psalm 122:1",
+                        text: "I rejoiced when they said to me: 'Let us go to the house of Jehovah.'",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/19/122"
+                    },
+                    {
+                        reference: "Hebrews 10:24, 25",
+                        text: "And let us consider one another so as to incite to love and fine works, not forsaking our meeting together, as some have the custom, but encouraging one another, and all the more so as you see the day drawing near.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/58/10"
+                    }
+                ],
+                lessons: [
+                    "Meeting together is not optional—it's a Bible command that shows our love for God and fellow believers",
+                    "Christian meetings provide opportunities to incite others to love and fine works",
+                    "As 'the day' draws near, the need for encouragement through meetings becomes even more critical",
+                    "Our attitude toward meetings should be one of joy, not obligation—we should rejoice at the opportunity to worship together"
+                ],
+                callToAction: "Make congregation meetings a priority in your life. Arrange your schedule around meetings rather than fitting meetings into your schedule. Participate actively by commenting, greeting others warmly, and encouraging those who need support. If circumstances prevent your attendance, connect through approved means to stay spiritually fed.",
+                readyToPreachPoints: [
+                    "Regularly study the Bible, pray, and attend congregation meetings"
+                ],
+                researchArticles: []
+            },
+            4: {
+                title: "Knows and lives according to Bible teachings on sexual morality",
+                full: "He knows what the Bible teaches about sexual immorality, including adultery, polygamy, and homosexuality, and is living in harmony with those teachings. If the person is living with one of the opposite sex who is not a relative, the two must be properly married.",
+                scriptures: [
+                    {
+                        reference: "Matthew 19:9",
+                        text: "I say to you that whoever divorces his wife, except on the ground of sexual immorality, and marries another commits adultery.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/40/19"
+                    },
+                    {
+                        reference: "1 Corinthians 6:9, 10",
+                        text: "Or do you not know that unrighteous people will not inherit God's Kingdom? Do not be misled. Those who are sexually immoral, idolaters, adulterers, men who submit to homosexual acts, men who practice homosexuality, thieves, greedy people, drunkards, revilers, and extortioners will not inherit God's Kingdom.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/46/6"
+                    },
+                    {
+                        reference: "1 Timothy 3:2, 12",
+                        text: "The overseer should therefore be irreprehensible, a husband of one wife... Let ministerial servants each be a husband of one wife...",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/54/3"
+                    },
+                    {
+                        reference: "Hebrews 13:4",
+                        text: "Let marriage be honorable among all, and let the marriage bed be without defilement, for God will judge sexually immoral people and adulterers.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/58/13"
+                    }
+                ],
+                lessons: [
+                    "God's standards on sexual morality are clear and unchanging—sexual immorality disqualifies one from God's Kingdom",
+                    "Marriage is honorable and sacred, limited to one man and one woman",
+                    "Living together outside of marriage is unacceptable to God and must be corrected before becoming a publisher",
+                    "Homosexual acts, adultery, and sexual immorality in all forms are condemned by Scripture",
+                    "These are not harsh rules but loving protection of God's standards for human happiness"
+                ],
+                callToAction: "If you are living with someone of the opposite sex to whom you are not married, make arrangements to marry or separate. Reject any relationships or entertainment that promote sexual immorality. Guard your heart and mind by avoiding pornography and immoral entertainment. Let your conduct honor the marriage arrangement and uphold God's righteous standards.",
+                readyToPreachPoints: [
+                    "Live according to Jehovah's standards and want to be one of Jehovah's Witnesses"
+                ],
+                researchArticles: [
+                    {
+                        title: "You Can Remain Chaste in an Immoral World",
+                        date: "The Watchtower—July 15, 2000",
+                        url: "https://wol.jw.org/en/wol/d/r1/lp-e/2000528",
+                        points: "Emphasizes that Jehovah desires marriage to be 'honorable among all' and the marriage bed 'without defilement'; Explains how the ways of an immoral person are seductive but the aftereffect is bitter; Shows that nothing is hidden from God's eyes and any sexual uncleanness damages our relationship with Jehovah"
+                    },
+                    {
+                        title: "What About Living Together Before Marriage?",
+                        date: "Awake!—October 2009",
+                        url: "https://wol.jw.org/en/wol/d/r1/lp-e/102009373",
+                        points: "Addresses the worldly practice of cohabitation before marriage; Explains that the Bible limits sexual intimacy to marriage partners for good reasons; Notes that studies show depression and suicide attempts are more common among sexually active youths, underscoring Bible wisdom"
+                    },
+                    {
+                        title: "Does Sexual Morality Make Sense?",
+                        date: "The Watchtower—May 15, 1997",
+                        url: "https://wol.jw.org/en/wol/d/r1/lp-e/1101976088",
+                        points: "Addresses the 'sexual revolution' and pressure to engage in premarital sex; Shows that Jehovah as Life-Giver has the right to regulate the use of our procreative organs; Explains that love based solely on passion is not enduring love but selfish and greedy"
+                    }
+                ]
+            },
+            5: {
+                title: "Free from drunkenness and substance abuse",
+                full: "He is heeding the Bible's prohibition against drunkenness and is free from all nonmedical use of addictive or mind-altering natural or synthetic substances.",
+                scriptures: [
+                    {
+                        reference: "2 Corinthians 7:1",
+                        text: "Therefore, since we have these promises, beloved ones, let us cleanse ourselves of every defilement of flesh and spirit, perfecting holiness in the fear of God.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/47/7"
+                    },
+                    {
+                        reference: "Ephesians 5:18",
+                        text: "Also, do not be getting drunk with wine, in which there is debauchery, but keep getting filled with spirit,",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/49/5"
+                    },
+                    {
+                        reference: "1 Peter 4:3, 4",
+                        text: "For the time that has passed by is sufficient for you to have worked out the will of the nations when you proceeded in acts of brazen conduct, unbridled passions, overdrinking, wild parties, drinking bouts, and lawless idolatries. They are puzzled that you do not continue running with them in the same decadent course of debauchery, so they speak abusively of you.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/60/4"
+                    }
+                ],
+                lessons: [
+                    "Drunkenness and substance abuse defile both body and spirit, preventing us from perfecting holiness",
+                    "We must 'cleanse ourselves' from these practices—this requires active effort and decision",
+                    "The contrast is clear: don't get drunk with wine, but be filled with spirit",
+                    "Those who formerly engaged in overdrinking must make a clean break from that lifestyle",
+                    "Others may not understand why we no longer participate in their debauched lifestyle, but we must remain firm"
+                ],
+                callToAction: "If you struggle with alcohol or substance abuse, seek help immediately through the elders and possibly professional assistance. Avoid situations where drinking and drug use are prevalent. Replace harmful habits with spiritual activities. Remember that complete freedom from nonmedical use of mind-altering substances is required before becoming a publisher.",
+                readyToPreachPoints: [
+                    "Live according to Jehovah's standards and want to be one of Jehovah's Witnesses"
+                ],
+                researchArticles: []
+            },
+            6: {
+                title: "Avoids unwholesome association",
+                full: "He sees the value of avoiding unwholesome association.",
+                scriptures: [
+                    {
+                        reference: "1 Corinthians 15:33",
+                        text: "Do not be misled. Bad associations spoil useful habits.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/46/15"
+                    }
+                ],
+                lessons: [
+                    "This is a warning: 'Do not be misled'—many don't realize how much association affects them",
+                    "Bad associations have a corrupting influence that can spoil the good habits we've developed",
+                    "It's not about being judgmental but about protecting our spiritual health",
+                    "We must be selective about close friendships, choosing companions who share our values"
+                ],
+                callToAction: "Evaluate your current friendships honestly. Are they helping you draw closer to God or pulling you away? Limit time with those who don't respect your faith. Seek out friends within the congregation who will encourage your spiritual growth. Be kind to all, but choose your close friends carefully.",
+                readyToPreachPoints: [
+                    "Love Jehovah and choose as close friends those who love him"
+                ],
+                researchArticles: [
+                    {
+                        title: "Let No One Spoil Your Useful Habits",
+                        date: "The Watchtower—August 1, 1993",
+                        url: "https://wol.jw.org/en/wol/d/r1/lp-e/1993564",
+                        points: "Explains Paul's fatherly counsel at 1 Corinthians 15:33 about avoiding association with apostates who disagree with Bible truth; Shows how to distinguish between those needing help to understand truth and those challenging to promote false teachings; Warns about potential dangers of workplace associations and casual invitations that could lead to compromising situations"
+                    },
+                    {
+                        title: "Watch Your Associations in These Last Days",
+                        date: "The Watchtower—August 15, 2015",
+                        url: "https://wol.jw.org/en/wol/d/r1/lp-e/402015606",
+                        points: "Emphasizes that Satan uses religions, governments, and media to mislead people through bad associations; Illustrates with Solomon's example how even wise people can fall if they ignore God's command about associations; Encourages Christians to choose friends among millions of faithful brothers and sisters who help us stand firm"
+                    }
+                ]
+            },
+            7: {
+                title: "Broken off membership from false religious organizations",
+                full: "He has definitely broken off membership in all false religious organizations with which he may have been affiliated. He has ceased attending their services and sharing in or supporting their activities.",
+                scriptures: [
+                    {
+                        reference: "2 Corinthians 6:14-18",
+                        text: "Do not become unevenly yoked with unbelievers. For what fellowship do righteousness and lawlessness have? Or what sharing does light have with darkness? Further, what harmony is there between Christ and Belial? Or what does a believer share in common with an unbeliever? And what agreement does God's temple have with idols? For we are a temple of a living God; just as God said: 'I will reside among them and walk among them, and I will be their God, and they will be my people.' 'Therefore, get out from among them, and separate yourselves,' says Jehovah, 'and quit touching the unclean thing'; 'and I will take you in.' 'And I will become a father to you, and you will become sons and daughters to me,' says Jehovah, the Almighty.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/47/6"
+                    },
+                    {
+                        reference: "Revelation 18:4",
+                        text: "And I heard another voice out of heaven say: 'Get out of her, my people, if you do not want to share with her in her sins, and if you do not want to receive part of her plagues.'",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/66/18"
+                    }
+                ],
+                lessons: [
+                    "God commands separation from false religion—it's not optional or a matter of personal preference",
+                    "There can be no fellowship between righteousness and lawlessness, no harmony between Christ and Satan (Belial)",
+                    "False religion is likened to 'Babylon the Great' from which God's people must 'get out'",
+                    "Continuing association with false religion means sharing in its sins and receiving its plagues",
+                    "Complete separation is necessary—not just avoiding services but ending all membership and support"
+                ],
+                callToAction: "If you still hold membership in any religious organization, write a formal letter of resignation. Stop attending all services and religious functions. Remove any religious symbols or materials from your home that conflict with Bible truth. Make your stand clear to family members who may still be affiliated with false religion.",
+                readyToPreachPoints: [
+                    "Have withdrawn your membership from any political or false religious association"
+                ],
+                researchArticles: [
+                    {
+                        title: "Keep Clear of False Worship!",
+                        date: "The Watchtower—January 15, 2006",
+                        url: "https://wol.jw.org/en/wol/d/r1/lp-e/2006208",
+                        points: "Describes false religion as 'Babylon the Great,' a drunken prostitute with power over many kingdoms; Explains that her mixing of religion with politics makes her guilty of spiritual prostitution; Commands: 'Get out of her, my people, if you do not want to share with her in her sins'"
+                    },
+                    {
+                        title: "\"Get Out from Among Them\"",
+                        date: "The Watchtower—January 15, 1968",
+                        url: "https://wol.jw.org/en/wol/d/r1/lp-e/1101968015",
+                        points: "Identifies Babylon the Great as the world empire of false religion controlling peoples of all nations; Shows that merely recognizing falseness mentally is not enough—must serve notice of withdrawal from religious organizations; Warns against 'limping upon two different opinions' by trying to serve both Jehovah and false religion"
+                    }
+                ]
+            },
+            8: {
+                title: "Free from political involvement",
+                full: "He is free from all involvement in the political affairs of the world.",
+                scriptures: [
+                    {
+                        reference: "John 6:15",
+                        text: "Then Jesus, knowing that they were about to come and seize him to make him king, withdrew again to the mountain all alone.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/43/6"
+                    },
+                    {
+                        reference: "John 15:19",
+                        text: "If you were part of the world, the world would be fond of what is its own. Now because you are no part of the world, but I have chosen you out of the world, for this reason the world hates you.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/43/15"
+                    },
+                    {
+                        reference: "James 1:27",
+                        text: "The form of worship that is clean and undefiled from the standpoint of our God and Father is this: to look after orphans and widows in their tribulation, and to keep oneself without spot from the world.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/59/1"
+                    }
+                ],
+                lessons: [
+                    "Jesus set the example by refusing political kingship—His Kingdom is 'no part of this world'",
+                    "True Christians are 'no part of the world' and thus should not engage in its political affairs",
+                    "Keeping 'without spot from the world' includes avoiding political involvement and controversies",
+                    "The world's hatred of Christians is partly because we don't participate in its political systems",
+                    "Our allegiance is to God's Kingdom, not to any human government"
+                ],
+                callToAction: "Withdraw from any political organizations or activities. Avoid voting in political elections. Refrain from displaying political symbols or supporting political causes. Maintain strict neutrality in political discussions. Focus your energy on proclaiming God's Kingdom as the only solution to mankind's problems.",
+                readyToPreachPoints: [
+                    "Have withdrawn your membership from any political or false religious association"
+                ],
+                researchArticles: [
+                    {
+                        title: "Why Do Jehovah's Witnesses Maintain Political Neutrality?",
+                        date: "FAQ on jw.org",
+                        url: "https://www.jw.org/en/jehovahs-witnesses/faq/political-neutrality/",
+                        points: "Explains that Christians remain neutral for religious reasons based on Jesus' example who refused political office; Shows that we follow Jesus' teaching to be 'no part of the world' and not take sides in political issues; Notes that early Christians did not participate in political affairs or hold political office"
+                    },
+                    {
+                        title: "\"They Are No Part of the World\"",
+                        date: "The Watchtower—January 15, 2002",
+                        url: "https://wol.jw.org/en/wol/d/r1/lp-e/1102002078",
+                        points: "Shows that Jesus avoided the ungodly spirit and actions of the world including politics; Explains that neutrality means not allowing world's divisive politics and wars to break up our international brotherhood; Warns that all nations are marching to their end at Armageddon, but those no part of the world will live forever"
+                    }
+                ]
+            },
+            9: {
+                title: "Lives in harmony with Isaiah 2:4 regarding nations",
+                full: "He believes and lives in harmony with what Isaiah 2:4 says about the affairs of the nations.",
+                scriptures: [
+                    {
+                        reference: "Isaiah 2:4",
+                        text: "He will render judgment among the nations and set matters straight respecting many peoples. They will beat their swords into plowshares and their spears into pruning shears. Nation will not lift up sword against nation, nor will they learn war anymore.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/23/2"
+                    }
+                ],
+                lessons: [
+                    "God's people learn peace, not war—we don't participate in military training or warfare",
+                    "We look to God to 'render judgment among the nations' rather than taking sides in human conflicts",
+                    "The transformation from instruments of war to instruments of peace represents our commitment to peace",
+                    "This prophetic teaching about peace is not just future hope but present conduct—we live it now",
+                    "True Christians refuse to take up weapons against fellow humans, even when pressured by governments"
+                ],
+                callToAction: "If you are in military service, you must resign. Refuse any military training or service. Teach your children the way of peace, not the way of war. When conflicts arise between nations, maintain strict neutrality. Let your life be a testimony to the Prince of Peace.",
+                readyToPreachPoints: [
+                    "Live according to Jehovah's standards and want to be one of Jehovah's Witnesses"
+                ],
+                researchArticles: []
+            },
+            10: {
+                title: "Really wants to be one of Jehovah's Witnesses",
+                full: "He really wants to be one of Jehovah's Witnesses.",
+                scriptures: [
+                    {
+                        reference: "Psalm 110:3",
+                        text: "Your people will offer themselves willingly in the day of your military force. In splendid holiness, from the womb of the dawn, you have your company of young men just like dewdrops.",
+                        url: "https://wol.jw.org/en/wol/b/r1/lp-e/nwt/19/110"
+                    }
+                ],
+                lessons: [
+                    "God's people serve willingly, not under compulsion—this is the mark of true dedication",
+                    "Offering ourselves willingly means having genuine desire, not merely going through motions",
+                    "Like 'dewdrops' in the morning, fresh and numerous, willing servants refresh God's organization",
+                    "This willing spirit must come from the heart—no one can force true dedication",
+                    "Being one of Jehovah's Witnesses is a privilege we should eagerly desire, not a burden we reluctantly accept"
+                ],
+                callToAction: "Examine your heart: Do you truly want to be one of Jehovah's Witnesses, or are you doing this to please someone else? Develop strong personal conviction through study and prayer. Associate regularly with the congregation to strengthen your desire. If you sincerely want to serve Jehovah, let the elders know so they can guide you toward baptism.",
+                readyToPreachPoints: [
+                    "Love Jehovah and choose as close friends those who love him",
+                    "Appreciate and believe what you are learning and want to tell others about it",
+                    "Live according to Jehovah's standards and want to be one of Jehovah's Witnesses"
+                ],
+                researchArticles: []
+            }
+        };
+
+        function loadRequirement(reqNumber) {
+            const req = requirements[reqNumber];
+            const content = document.getElementById('mainContent');
+            
+            let scripturesHTML = '';
+            req.scriptures.forEach(scripture => {
+                scripturesHTML += `
+                    <div class="scripture-block">
+                        <div class="scripture-reference">${scripture.reference}</div>
+                        <div class="scripture-text">"${scripture.text}"</div>
+                        <div class="scripture-source">
+                            Source: <a href="${scripture.url}" target="_blank">New World Translation - wol.jw.org</a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            let lessonsHTML = '';
+            req.lessons.forEach(lesson => {
+                lessonsHTML += `<li>${lesson}</li>`;
+            });
+
+            let readyHTML = '';
+            if (req.readyToPreachPoints && req.readyToPreachPoints.length > 0) {
+                readyHTML = `
+                    <div class="section ready-section">
+                        <h3>Am I Ready to Preach With the Congregation?</h3>
+                        <p>This requirement relates to the following points from the "Am I Ready?" material:</p>
+                        <ul class="ready-list">
+                            ${req.readyToPreachPoints.map(point => `<li>${point}</li>`).join('')}
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic; color: #555;">
+                            "If you feel that you are ready to preach with the congregation, your Bible teacher can arrange for you to meet with the elders to discuss how you can qualify."
+                        </p>
+                    </div>
+                `;
+            }
+
+            let researchHTML = '';
+            if (req.researchArticles && req.researchArticles.length > 0) {
+                let articlesHTML = '';
+                req.researchArticles.forEach(article => {
+                    articlesHTML += `
+                        <div class="article-card">
+                            <div class="article-title">${article.title}</div>
+                            <div class="article-date">Published: ${article.date}</div>
+                            <div class="article-points">${article.points}</div>
+                        </div>
+                    `;
+                });
+                
+                researchHTML = `
+                    <div class="section research-section">
+                        <h3>Additional Research Articles from wol.jw.org</h3>
+                        ${articlesHTML}
+                    </div>
+                `;
+            }
+
+            content.innerHTML = `
+                <div class="content-header">
+                    <h2>Requirement ${reqNumber}</h2>
+                    <div class="requirement-full">${req.full}</div>
+                </div>
+
+                <div class="section">
+                    <h3>Matching Scriptures from NWT Bible</h3>
+                    ${scripturesHTML}
+                </div>
+
+                <div class="section">
+                    <h3>Short Lessons Learned</h3>
+                    <ul class="lessons-list">
+                        ${lessonsHTML}
+                    </ul>
+                </div>
+
+                ${readyHTML}
+
+                <div class="section">
+                    <div class="call-to-action">
+                        <h4>📢 Call to Action</h4>
+                        <p>${req.callToAction}</p>
+                    </div>
+                </div>
+
+                ${researchHTML}
+            `;
+        }
+
+        // Initialize
+        document.querySelectorAll('.requirement-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.requirement-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const reqNum = parseInt(this.dataset.requirement);
+                loadRequirement(reqNum);
+            });
+        });
+
+        // Load first requirement by default
+        loadRequirement(1);
+    </script>
+</body>
+</html>
